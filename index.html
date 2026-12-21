@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Asakusa</title><link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script></head>
+<body><div id="game"></div>
+<header><div><b>🏮 VIRTUAL ASAKUSA</b><small>Explore · Discover · Speak English</small></div><span id="area">Kaminarimon Gate</span><button id="help">Controls ?</button></header>
+<aside><small>YOUR MISSION</small><h3 id="mission">Welcome to Asakusa!</h3><p id="task">Find the guide and say hello.</p><div class="bar"><i id="progress"></i></div><small id="count">0 / 3 missions</small></aside>
+<div id="hint">Press <kbd>E</kbd> to talk</div>
+<section id="dialogue" class="hidden"><button class="x" id="close">×</button><small id="role">LOCAL GUIDE</small><h2 id="speaker">Guide</h2><p id="line"></p><div id="choices"></div><p id="reply"></p></section>
+<section id="helpbox" class="hidden"><button class="x" id="closehelp">×</button><h2>How to explore</h2><p>WASD / arrow keys — Move</p><p>Drag mouse — Look around</p><p>E — Talk to a nearby person</p></section>
+<footer><span>🗺️ ASAKUSA</span><span>WASD Move · Drag Look · E Talk</span><span id="souvenir">🎎 0 souvenirs</span></footer>
+<script type="module" src="src/game.js"></script></body></html>
