@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9df);scene.fog=new THREE.Fog(0x9bc9df,45,110);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);
@@ -8,7 +7,7 @@ const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.86});
 function box(x,y,z,w,h,d,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
 function cylinder(x,y,z,r,h,c){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),material(c));m.position.set(x,y,z);scene.add(m);return m}
 function sign(text,x,y,z,s=.55){const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#39251e';q.fillRect(0,0,512,128);q.fillStyle='#fff4dc';q.font='bold 48px sans-serif';q.textAlign='center';q.fillText(text,256,82);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));sp.position.set(x,y,z);sp.scale.set(s*3.4,s*.85,1);scene.add(sp)}
-box(0,-.5,17,58,1,78,.0d9c8a9); // ground
+box(0,-.5,17,58,1,78,0xd9c8a9); // ground
 box(0,.02,13,8,.08,43,0xb99c79);
 for(let z=-6;z<35;z+=3)box(0,.08,z,7.8,.035,.05,0xe9d8bd);
 for(const side of [-1,1]){box(side*7,.02,13,5,.12,45,0xc8b18e);for(let z=0;z<38;z+=12){cylinder(side*10,.9,z,.23,1.8,0x76513a);const t=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,10),material(0x4d8964));t.position.set(side*10,2.5,z);scene.add(t)}}
